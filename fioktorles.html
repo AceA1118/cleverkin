@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; connect-src https://btmepwipsroyciztxfci.supabase.co">
+<meta name="referrer" content="no-referrer">
+<title>Fiók törlése – Cleverkin</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stilus.css">
+</head>
+<body>
+<main>
+  <a class="fejlec" href="index.html"><img src="logo.svg" alt=""><span>Cleverkin</span></a>
+
+  <h1>Cleverkin-fiók törlése</h1>
+  <p class="halvany">Leslie Development · Cleverkin Android-alkalmazás</p>
+
+  <div class="kartya kiemelt">
+    <p><strong>Mi törlődik?</strong> A fiókod és minden hozzá tartozó adat azonnal és véglegesen: felhasználónév, jelszó, visszaállító kód, becenév, avatar, évfolyam, a 16 év alatti válasz, minden játékeredmény, XP, rang, statisztika és ranglista-helyezés. Semmit nem őrzünk meg. (A szerver technikai naplóiban az IP-címek legfeljebb 7 napig maradnak meg, ezek nem köthetők a fiókodhoz.)</p>
+    <p><strong>Ez nem vonható vissza.</strong></p>
+  </div>
+
+  <h2>Törlés felhasználónévvel és jelszóval</h2>
+  <form id="urlap" class="kartya" autocomplete="off" novalidate>
+    <label for="nev">Felhasználónév</label>
+    <input id="nev" type="text" maxlength="20" autocapitalize="none" spellcheck="false" required>
+    <label for="jelszo">Jelszó</label>
+    <input id="jelszo" type="password" maxlength="72" required>
+    <button type="button" id="mutatas" class="szoveg-gomb">Jelszó mutatása</button>
+    <div class="jelolo">
+      <input id="beleegyezes" type="checkbox">
+      <label for="beleegyezes">Tudomásul veszem, hogy a fiókom és minden adatom véglegesen törlődik.</label>
+    </div>
+    <button type="submit" id="gomb" class="veszely">Fiók végleges törlése</button>
+    <p id="uzenet" class="uzenet" role="status" hidden></p>
+  </form>
+
+  <h2>Más lehetőségek</h2>
+  <ul>
+    <li><strong>Az appban:</strong> Beállítások → Fiók törlése.</li>
+    <li><strong>Vendégfiók:</strong> ehhez nincs jelszó, ezért csak az appban törölhető (Beállítások → Fiók törlése). Ha az appot törlöd a telefonodról, a vendégfiók 180 nap után magától törlődik.</li>
+    <li><strong>Ha nem tudsz belépni:</strong> írj a <a href="mailto:leslie.development.apps@gmail.com">leslie.development.apps@gmail.com</a> címre a felhasználóneveddel. Mivel e-mail-címet nem tárolunk, megkérhetünk, hogy valahogy igazold, hogy a fiók a tiéd. Egyébként minden fiók 180 nap használat nélkül automatikusan törlődik.</li>
+  </ul>
+
+  <div class="lab">
+    <a href="index.html">Főoldal</a><a href="adatvedelem.html">Adatkezelés</a><a href="aszf.html">Feltételek</a>
+    <p>© 2026 Leslie Development (Csákó Ernő László)</p>
+  </div>
+</main>
+<script src="fioktorles.js"></script>
+</body>
+</html>
