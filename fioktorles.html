@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; connect-src https://btmepwipsroyciztxfci.supabase.co">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src https://btmepwipsroyciztxfci.supabase.co https://challenges.cloudflare.com">
 <meta name="referrer" content="no-referrer">
 <title>Fiók törlése – Cleverkin</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
@@ -14,7 +15,7 @@
   <a class="fejlec" href="index.html"><img src="logo.svg" alt=""><span>Cleverkin</span></a>
 
   <h1>Cleverkin-fiók törlése</h1>
-  <p class="halvany">Leslie Development · Cleverkin Android-alkalmazás</p>
+  <p><span class="jelveny">Leslie Development</span><span class="jelveny">Cleverkin Android-alkalmazás</span></p>
 
   <div class="kartya kiemelt">
     <p><strong>Mi törlődik?</strong> A fiókod és minden hozzá tartozó adat azonnal és véglegesen: felhasználónév, jelszó, visszaállító kód, becenév, avatar, évfolyam, a 16 év alatti válasz, minden játékeredmény, XP, rang, statisztika és ranglista-helyezés. Semmit nem őrzünk meg. (A szerver technikai naplóiban az IP-címek legfeljebb 7 napig maradnak meg, ezek nem köthetők a fiókodhoz.)</p>
@@ -32,6 +33,7 @@
       <input id="beleegyezes" type="checkbox">
       <label for="beleegyezes">Tudomásul veszem, hogy a fiókom és minden adatom véglegesen törlődik.</label>
     </div>
+    <div id="captcha" class="captcha-doboz"></div>
     <button type="submit" id="gomb" class="veszely">Fiók végleges törlése</button>
     <p id="uzenet" class="uzenet" role="status" hidden></p>
   </form>
@@ -49,5 +51,6 @@
   </div>
 </main>
 <script src="fioktorles.js"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=cleverkinTurnstile&amp;render=explicit" async defer></script>
 </body>
 </html>
