@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'">
 <title>Adatkezelési tájékoztató – Cleverkin</title>
 <link rel="icon" href="logo.svg" type="image/svg+xml">
@@ -13,7 +14,7 @@
   <a class="fejlec" href="index.html"><img src="logo.svg" alt=""><span>Cleverkin</span></a>
 
   <h1>Adatkezelési tájékoztató</h1>
-  <p class="halvany">Cleverkin Android-alkalmazás · Hatályos: 2026. december 10-től</p>
+  <p><span class="jelveny">Cleverkin Android-alkalmazás</span><span class="jelveny">Hatályos: 2026. december 13-tól</span></p>
 
   <div class="kartya kiemelt">
     <p><strong>Röviden:</strong> csak azt tároljuk, ami a játékhoz kell. Nem kérünk e-mail-címet, valódi nevet, telefonszámot vagy helyadatot. Az adataidat nem adjuk el, és nem adjuk át senkinek reklámcélra. Jelenleg az appban nincs reklám és nincs statisztikai követés (analitika). A fiókodat bármikor törölheted, és ha 180 napig nem használod, magától törlődik.</p>
@@ -62,15 +63,24 @@
         <td data-cimke="Meddig tároljuk?">Amíg a fiók létezik. A lezárt szobák adatai a játék után rövid időn belül törlődnek.</td>
       </tr>
       <tr>
-        <td data-cimke="Adat"><strong>Technikai adatok:</strong> a belépési munkamenetek (tokenek), az utolsó használat ideje, a szerver naplójában az IP-cím és a kérések ideje.</td>
+        <td data-cimke="Adat"><strong>Technikai adatok:</strong> a belépési munkamenetek (tokenek), az utolsó használat ideje, a szerver naplójában az IP-cím és a kérések ideje. Belépéskor, regisztrációkor, vendégbelépéskor és a weboldalon a fiók törlésekor egy robotszűrő ellenőrzés (captcha) is lefut.</td>
         <td data-cimke="Mire kell?">A belépés fenntartása, az inaktív fiókok törlése, a szolgáltatás biztonsága és a visszaélések (pl. tömeges próbálkozás) kiszűrése.</td>
         <td data-cimke="Jogalap">Jogos érdek (biztonság, működés), 6. cikk (1) f).</td>
-        <td data-cimke="Meddig tároljuk?">A munkamenet a kijelentkezésig vagy a fiók törléséig; a szervernaplók legfeljebb 7 napig.</td>
+        <td data-cimke="Meddig tároljuk?">A munkamenet a kijelentkezésig vagy a fiók törléséig; a szervernaplók legfeljebb 7 napig. A captcha eredményét nem tároljuk, csak egyszer ellenőrizzük.</td>
       </tr>
     </tbody>
   </table>
   </div>
   <p class="halvany">A jogos érdeken alapuló adatkezelésnél mérlegeltük, hogy ezek az adatok a szolgáltatás biztonságos működéséhez szükségesek, és a lehető legkevesebbet tároljuk belőlük. Ez ellen bármikor tiltakozhatsz (lásd 6. pont).</p>
+
+  <h3>Ami csak a telefonodon marad</h3>
+  <p>Néhány adat csak a telefonodon tárolódik, hozzánk nem kerül el. Ha törlöd az appot, ezek is törlődnek.</p>
+  <ul>
+    <li><strong>Beállítások:</strong> világos/sötét téma, hangok be- vagy kikapcsolása, a napi emlékeztető be- vagy kikapcsolása és időpontja.</li>
+    <li><strong>Kezdőképernyő-widget:</strong> ha kiteszel egy Cleverkin widgetet, az app a napi sorozatod, a rangod, az XP-d és a ranglista-helyezésed legutóbbi értékét a telefonra menti, hogy a widget meg tudja mutatni. A widget magától nem kapcsolódik a szerverhez.</li>
+    <li><strong>Napi emlékeztető:</strong> az értesítést maga a telefon küldi a beállított időpontban, nem a szerverünk. Android 13-tól csak akkor jelenik meg, ha engedélyezed, és bármikor kikapcsolhatod.</li>
+    <li><strong>Szobakód megosztása:</strong> a „Megosztás” gomb a telefon megosztási menüjét nyitja meg. Azt, hogy kinek és melyik appban küldöd el a kódot, mi nem látjuk.</li>
+  </ul>
 
   <h3>Amit nem kérünk és nem tárolunk</h3>
   <ul>
@@ -86,6 +96,7 @@
   <h2>4. Kik férnek hozzá az adatokhoz?</h2>
   <ul>
     <li><strong>Supabase, Inc.</strong> – a szerver és az adatbázis szolgáltatója (adatfeldolgozó). Az adatokat az Európai Unióban, Frankfurtban (Németország) lévő szervereken tárolja. Mivel a cég az Egyesült Államokban van, az esetleges hozzáférésre az Európai Bizottság által elfogadott általános adatvédelmi kikötések (SCC) vonatkoznak.</li>
+    <li><strong>Cloudflare, Inc.</strong> – a robotszűrő (Cloudflare Turnstile) szolgáltatója (adatfeldolgozó). Belépéskor, regisztrációkor, vendégbelépéskor és a weboldalon a fiók törlésekor egy rövid ellenőrzés fut le, amely a kérés idejére látja az IP-címedet és a böngészőmotor technikai jellemzőit; ebből csak azt tudjuk meg, hogy ember vagy-e. Az ellenőrzés nem használ reklámcélú követést. A cég az Egyesült Államokban van, az adattovábbításra az általános adatvédelmi kikötések (SCC) vonatkoznak.</li>
     <li><strong>Google (Google Play)</strong> – az appot a Google Play áruházból töltöd le. A letöltéssel és az áruházzal kapcsolatos adatokat a Google saját adatkezelőként, a <a href="https://policies.google.com/privacy?hl=hu">saját adatvédelmi irányelvei</a> szerint kezeli. A Google Play összesített, személyhez nem köthető összeomlási és teljesítményadatokat adhat nekünk.</li>
     <li><strong>GitHub</strong> – ezt a weboldalt a GitHub Pages szolgáltatja. A GitHub a látogatók IP-címét biztonsági célból naplózhatja. A weboldal nem használ sütiket és követőkódot.</li>
     <li><strong>A többi játékos</strong> csak a becenevedet, az avatarodat, az XP-det és a rangodat, valamint a közös játékokban az eredményeidet látja. A felhasználónevedet senki más nem látja.</li>
@@ -97,7 +108,7 @@
     <li>Az app és a szerver között minden kapcsolat titkosított (HTTPS).</li>
     <li>A jelszót és a visszaállító kódot csak visszafejthetetlen (bcrypt) formában tároljuk, ezeket mi sem látjuk.</li>
     <li>Az adatbázisban minden táblára hozzáférési szabályok vonatkoznak: mindenki csak a saját adatait éri el.</li>
-    <li>A helyes válaszok és a pontozás a szerveren vannak, a visszaállító kód kitalálását próbálkozási korlát akadályozza.</li>
+    <li>A helyes válaszok és a pontozás a szerveren vannak, a visszaállító kód kitalálását próbálkozási korlát, a tömeges fióklétrehozást és a jelszópróbálgatást robotszűrő (captcha) akadályozza.</li>
   </ul>
   <p>Ha mégis adatvédelmi incidens történne, azt a törvényes határidőn belül (72 órán belül) bejelentjük a hatóságnak, és ha nagy kockázattal jár, az appban értesítünk.</p>
 

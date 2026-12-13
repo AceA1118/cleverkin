@@ -1,10 +1,34 @@
 // Fióktörlés a weboldalról: belépés felhasználónévvel és jelszóval, majd a fiok_torlese szerverfüggvény.
 // Csak a nyilvános (publishable) kulcs van itt; a jogosultságot a belépési token adja.
+// A belépéshez robotszűrő (Cloudflare Turnstile) token is kell, ha a Supabase-ben be van kapcsolva.
 "use strict";
 
 const SUPABASE_URL = "https://btmepwipsroyciztxfci.supabase.co";
 const SUPABASE_KULCS = "sb_publishable_DXct4TUUTxCxdWsoVzDqEA_U3ey3-35";
 const FIOK_DOMAIN = "u.cleverkin.invalid"; // ugyanaz, mint az appban (Konfig.FIOK_DOMAIN)
+const SITE_KEY = "0x4AAAAAAGttzX_V8dpBvY_N"; // Turnstile (nyilvános kulcs)
+
+let captchaWidget = null;
+let captchaToken = "";
+
+// a Turnstile betöltése után hívódik (api.js ?onload=)
+window.cleverkinTurnstile = function () {
+  captchaWidget = window.turnstile.render("#captcha", {
+    sitekey: SITE_KEY,
+    language: "hu",
+    theme: "auto",
+    action: "fioktorles",
+    callback: (token) => { captchaToken = token; },
+    "expired-callback": () => { captchaToken = ""; },
+    "error-callback": () => { captchaToken = ""; },
+  });
+};
+
+// egy token csak egyszer használható: próbálkozás után újat kérünk
+function captchaUjra() {
+  captchaToken = "";
+  if (captchaWidget !== null) window.turnstile.reset(captchaWidget);
+}
 
 const urlap = document.getElementById("urlap");
 const nevMezo = document.getElementById("nev");
@@ -47,6 +71,7 @@ urlap.addEventListener("submit", async (esemeny) => {
   const jelszo = jelszoMezo.value;
   if (!nev || !jelszo) { kiir("Add meg a felhasználónevedet és a jelszavadat.", false); return; }
   if (!beleegyezes.checked) { kiir("Jelöld be, hogy tudomásul veszed a végleges törlést.", false); return; }
+  if (!captchaToken) { kiir("Várd meg, amíg lefut az ellenőrzés (vagy kattints rá), és próbáld újra.", false); return; }
 
   gomb.disabled = true;
   gomb.textContent = "Pillanat…";
@@ -54,7 +79,8 @@ urlap.addEventListener("submit", async (esemeny) => {
   try {
     // 1. belépés
     const belepes = await hivas("/auth/v1/token?grant_type=password",
-      { email: nev + "@" + FIOK_DOMAIN, password: jelszo });
+      { email: nev + "@" + FIOK_DOMAIN, password: jelszo, gotrue_meta_security: { captcha_token: captchaToken } });
+    captchaUjra();
     if (!belepes.ok || !belepes.adat || !belepes.adat.access_token) {
       if (belepes.status === 429) kiir("Túl sok próbálkozás. Várj egy kicsit, és próbáld újra!", false);
       else kiir("Hibás felhasználónév vagy jelszó.", false);
